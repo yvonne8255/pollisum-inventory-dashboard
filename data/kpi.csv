@@ -1,0 +1,6 @@
+key,label,value,fmt
+purchase,Total purchases,945976.68,money
+consumption,Total consumption,885952.68,money
+net_build,Net stock build,57517.48,money
+ratio,Purchases / consumption,1.065,x
+dead_risk,Suspected dead stock,30498.03,money

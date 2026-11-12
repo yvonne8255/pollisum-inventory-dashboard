@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory Cost and Consumption Dashboard 2026</title>
+<style>
+html,body{margin:0;background:#fff}
+.px{font-family:Calibri,Carlito,'Segoe UI',sans-serif;font-size:14px;line-height:1.55;color:#191024;background:#fff;max-width:1560px;margin:0 auto;overflow:hidden}
+.px *{box-sizing:border-box}
+.px-label{font-size:11px;font-weight:700;letter-spacing:.04em;color:#7A0C1C}
+.px-lead{padding:16px 28px;margin:0;max-width:62rem}
+.px-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:0;margin:12px 28px 0;padding:10px 4px;border:1px solid #E4E4E4;border-radius:14px;background:#fff}
+.px-kpi{background:transparent;border-right:1px solid #E4E4E4;padding:6px 20px}
+.px-kpi:last-child{border-right:0}
+.px-big{display:block;font-size:30px;font-weight:700;line-height:1.15;color:#990000;font-variant-numeric:tabular-nums}
+.px-sec{padding:24px 28px 4px}
+.px-h{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 4px;font-size:22px;font-weight:700;color:#990000}
+.px-h::before,.px-h::after{content:'';flex:1;height:1px;background:#E4E4E4}
+.px-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#1E2F4E;color:#fff;font-size:13px}
+.px-take{margin:0 0 12px;max-width:62rem}
+.px-card{border:1px solid #E4E4E4;border-radius:12px;padding:14px 16px;background:#fff;min-width:0}
+.px [data-where]{cursor:pointer}
+.px [data-where]:hover{text-decoration:underline dotted}
+.px-wrap{overflow-x:hidden}
+.px-itw{max-height:560px;overflow:auto;overflow-x:hidden}
+.px-tbl{width:100%;border-collapse:collapse;font-size:12px;border:1px solid #BDBDBD}
+.px-tbl th{text-align:left;font-size:10.5px;background:#7A0C1C;color:#fff;padding:5px;white-space:normal;border:1px solid #BDBDBD;cursor:pointer;user-select:none}
+.px-tbl td{padding:4px 5px;border:1px solid #BDBDBD;font-variant-numeric:tabular-nums;word-break:break-word;white-space:normal}
+.px-tbl .n{text-align:right}
+.px-tbl tbody tr{cursor:pointer}
+.px-tbl tbody tr:hover td{background:#F3F3F3}
+.px-tbl th::after{content:' ↕';color:#E4B5B5;font-weight:400}
+.px-tbl th[data-dir='1']::after{content:' ▲';color:#fff}
+.px-tbl th[data-dir='-1']::after{content:' ▼';color:#fff}
+.px-itw .px-tbl th,.px-side .px-tbl th{position:sticky;top:0;z-index:1}
+.px-tbl[data-triple] th,.px-tbl[data-triple] td{padding:3px 2px;font-size:11px}
+.px-tbl[data-triple] td:first-child,.px-tbl[data-triple] td.n{white-space:nowrap}
+.px-side .px-tbl{font-size:11px}
+.px-side .px-tbl th,.px-side .px-tbl td{padding:3px;white-space:normal!important;word-break:break-word}
+.px-side .px-hint{font-size:12.5px;color:#5a5360;margin:6px 0}
+.px-tbl tr[data-metric='Balance'] td{background:#EDD4D4;font-weight:700}
+.px-tbl td.px-zero{color:transparent}
+.px-tbl tr.px-ord td,.px-tbl td.px-run{background:#DCE6F5}
+.px-hl td{background:#EDD4D4}
+.px-tbl .px-hlc,.px-tbl td.px-hlc{outline:2px solid #990000;outline-offset:-2px;font-weight:700}
+.px-sel{outline:2px solid #990000;outline-offset:2px;border-radius:2px}
+.px-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,32vw,540px);height:100vh;min-height:520px}
+.px-main{overflow-y:auto;min-width:0}
+.px-side{height:100%;overflow-y:auto;padding:24px 20px 12px 16px;border-left:1px solid #E4E4E4}
+.px-side .px-wrap{overflow-x:hidden}
+.px-ptitle{font-size:18px;font-weight:700;color:#990000;margin-top:6px}
+.px-pinfo{font-size:12px;color:#5a5360;margin:2px 0 8px}
+.px-title{padding:22px 28px 4px}
+.px-title h1{margin:0;font-size:32px;font-weight:700;color:#990000;line-height:1.15}
+.px-title p{margin:6px 0 0;font-size:13px;color:#5a5360}
+.px-filter{position:sticky;top:0;z-index:5;background:#fff;padding:10px 28px;border-bottom:1px solid #E4E4E4;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.px-filter input{font:inherit;padding:6px 10px;border:1px solid #E4E4E4;border-radius:6px;min-width:260px;color:#191024;background:#fff}
+.px-filter input.px-num{min-width:0;width:90px}
+.px-filter select{font:inherit;padding:6px 10px;border:1px solid #E4E4E4;border-radius:6px;color:#191024;background:#fff}
+.px-filter button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:6px 14px;background:#990000;color:#fff;cursor:pointer}
+.px-ch{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;margin:0 0 8px}
+.px-ch::before,.px-ch::after{content:'';flex:1;height:1px;background:#E4E4E4}
+.px-g3{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:14px;padding:8px 28px 0}
+.px-g3>div{min-width:0}
+.px-chart svg{width:100%;height:auto;display:block}
+.px-chart text{font-family:Calibri,Carlito,'Segoe UI',sans-serif;fill:#191024}
+.px-foot{background:#640303;color:#fff;padding:12px 28px;font-size:12px;margin-top:24px}
+@media (max-width:1000px){.px-g3{grid-template-columns:1fr}.px-body{grid-template-columns:1fr;height:auto}.px-main{overflow:visible}.px-side{height:auto;border-left:0;padding:0 28px 8px}}
+</style>
+</head>
+<body>
+<div class='px'><div class='px-body'><div class='px-main'>
+<div class='px-title'><h1>Inventory Cost and Consumption Dashboard 2026</h1><p>SAP B1 Inventory Movement: Purchases and Consumption, Category Mix, Slow-Moving Stock, Capital Tied Up and Turnover</p></div>
+<div class='px-filter'><label class='px-label' for='px-item'>Item Code</label><input id='px-item' list='px-items' placeholder='Type or Select an Item Code, e.g. M-CAMERA-005' autocomplete='off'><datalist id='px-items' data-draw='itemlist' data-source='transactions'></datalist><label class='px-label' for='px-cat'>Material Category</label><select id='px-cat' data-draw='catlist' data-source='items'></select><label class='px-label' for='px-type'>Type</label><select id='px-type'><option value=''>All</option><option value='Zero Out'>Zero Out</option><option value='Low Out'>Low Out</option><option value='Normal'>Normal</option></select><label class='px-label' for='px-pmin'>Unit Price</label><input id='px-pmin' class='px-num' type='number' min='0' step='any' placeholder='Min'><input id='px-pmax' class='px-num' type='number' min='0' step='any' placeholder='Max'><button id='px-clear' type='button'>Clear Filters</button><span class='px-pinfo' data-draw='itemname' data-source='transactions'></span></div>
+<p class='px-lead'>Year to Date: Total Purchases <b data-draw='val' data-source='kpi' data-field='value' data-where='key=purchase' data-fmt='money'>—</b>, Total Consumption <b data-draw='val' data-source='kpi' data-field='value' data-where='key=consumption' data-fmt='money'>—</b>, Net Stock Build <b data-draw='val' data-source='kpi' data-field='value' data-where='key=net_build' data-fmt='money'>—</b>.</p>
+<div class='px-kpis'><div class='px-kpi'><div class='px-label'>Purchases</div><b class='px-big' data-draw='val' data-source='kpi' data-field='value' data-where='key=purchase' data-fmt='money'>—</b></div><div class='px-kpi'><div class='px-label'>Consumption</div><b class='px-big' data-draw='val' data-source='kpi' data-field='value' data-where='key=consumption' data-fmt='money'>—</b></div><div class='px-kpi'><div class='px-label'>Purchases / Consumption</div><b class='px-big' data-draw='val' data-source='kpi' data-field='value' data-where='key=ratio' data-fmt='x'>—</b></div><div class='px-kpi'><div class='px-label'>Suspected Slow-Moving Stock</div><b class='px-big' data-draw='val' data-source='kpi' data-field='value' data-where='key=dead_risk' data-fmt='money'>—</b></div></div>
+<div class='px-g3'><div class='px-card'><div class='px-ch'>Monthly Purchases and Consumption</div><div class='px-chart' data-draw='c-monthly' data-source='mon'></div></div><div class='px-card'><div class='px-ch'>Consumption Share by Category</div><div class='px-chart' data-draw='c-donut' data-source='cats'></div></div><div class='px-card'><div class='px-ch'>Purchases / Consumption by Category (Top 6)</div><div class='px-chart' data-draw='c-hbar' data-source='cats'></div></div></div>
+<section class='px-sec' id='top10'><h2 class='px-h'><span class='px-badge'>1</span>Cost Drivers: Top 10 Consumed Items</h2><p class='px-take'>The ten items with the highest Goods Issue value. Share is the item's portion of total Goods Issue value. Click a row to see its SAP transactions on the right.</p><div class='px-card'><div class='px-wrap'><table class='px-tbl' data-source='top10' data-row-key='item'><thead><tr><th data-field='rank' class='n'>#</th><th data-field='item'>Item Code</th><th data-field='desc'>Description</th><th data-field='qty' class='n'>Qty Out</th><th data-field='avg_cost' class='n'>Avg Cost</th><th data-field='value' class='n'>Consumption Value</th><th data-field='share' class='n'>Share</th></tr></thead><tbody data-draw='t-top10' data-source='top10'></tbody></table></div></div></section>
+<section class='px-sec' id='cats'><h2 class='px-h'><span class='px-badge'>2</span>Material Category Analysis</h2><p class='px-take'>Purchases and consumption by Material Category (from the Item Data sheet), sorted by consumption value. Purchases = stock receipts (Goods Receipt, A/P Invoice receipts); Consumption = Goods Issue value; Share is the category's portion of total consumption. The last three columns count items by type (Zero Out, Low Out, Normal). Items without a category are shown as "-". Click a category name or any number to see its SAP transactions on the right.</p><div class='px-card'><div class='px-wrap'><table class='px-tbl' data-source='cats' data-row-key='cat'><thead><tr><th data-field='cat'>Material Category</th><th data-field='items' class='n'>Items</th><th data-field='purchases' class='n'>Purchases</th><th data-field='consumption' class='n'>Consumption</th><th data-field='ratio' class='n'>Purchases / Consumption</th><th data-field='share' class='n'>Consumption Share</th><th data-field='zero' class='n'>Zero Out</th><th data-field='low' class='n'>Low Out</th><th data-field='normal' class='n'>Normal</th></tr></thead><tbody data-draw='t-cats' data-source='cats'></tbody></table></div></div></section>
+<section class='px-sec' id='dead'><h2 class='px-h'><span class='px-badge'>3</span>Slow-Moving Stock Ageing</h2><p class='px-take'>Items with stock on hand (In Stock above 0 in the Item Data sheet) that have not moved for 30+ days, measured to the last day of the data. Idle days count from the last issue date; if there is no issue in this data, from the last purchase date (or first receipt date). Stock Value = stock quantity x latest receipt unit price (or Last Purchase Price if none). The data covers 2026 only, so items with no issues may have been issued in earlier years. Sorted by stock value, so the top rows tie up the most capital. Click a row to see its SAP transactions on the right.</p><div class='px-card'><div class='px-wrap'><table class='px-tbl' data-source='dead' data-row-key='level'><thead><tr><th>Level</th><th class='n'>Items</th><th class='n'>Stock Value</th></tr></thead><tbody data-draw='t-deadsum' data-source='dead'></tbody></table></div></div><div class='px-card' style='margin-top:12px'><div class='px-wrap px-itw'><table class='px-tbl' data-source='dead' data-row-key='item'><thead><tr><th data-field='item'>Item Code</th><th data-field='desc'>Description</th><th data-field='stock' class='n'>Current Stock</th><th data-field='unit_price' class='n'>Unit Price</th><th data-field='value' class='n'>Stock Value</th><th data-field='last_issue'>Last Issue Date</th><th data-field='basis'>Date Basis</th><th data-field='days' class='n'>Idle Days</th><th data-field='level'>Level</th></tr></thead><tbody data-draw='t-dead' data-source='dead'></tbody></table></div></div></section>
+<section class='px-sec' id='cap'><h2 class='px-h'><span class='px-badge'>4</span>Capital Tied Up: Top 20</h2><p class='px-take'>Total Stock Value = Current Stock (In Stock in the Item Data sheet) x Last Purchase Price; the 20 items tying up the most capital. Items without a Last Purchase Price count as 0. 2026 Qty Out comes from the transaction data. Click a row to see its SAP transactions on the right.</p><div class='px-card'><div class='px-wrap'><table class='px-tbl' data-source='capital' data-row-key='item'><thead><tr><th data-field='item'>Item Code</th><th data-field='desc'>Description</th><th data-field='cat'>Category</th><th data-field='stock' class='n'>Current Stock</th><th data-field='price' class='n'>Last Purchase Price</th><th data-field='value' class='n'>Total Stock Value</th><th data-field='out' class='n'>2026 Qty Out</th></tr></thead><tbody data-draw='t-cap' data-source='capital'></tbody></table></div></div></section>
+<section class='px-sec' id='turn'><h2 class='px-h'><span class='px-badge'>5</span>Turnover Analysis: High Stock, Low Issues</h2><p class='px-take'>Turnover = Total 2026 Qty Out / Current Stock; the lower it is, the more likely stock is piling up. The detail below shows the 20 items with the highest stock value among those with turnover of 0.2 or less. The data covers 2026 only, so earlier issues are not reflected. Click a row to see its SAP transactions on the right.</p><div class='px-card'><div class='px-wrap'><table class='px-tbl' data-source='turnsum' data-row-key='label'><thead><tr><th data-field='label'>Condition</th><th class='n'>Items</th><th class='n'>Stock Value</th></tr></thead><tbody data-draw='t-turnsum' data-source='turnsum'></tbody></table></div></div><div class='px-card' style='margin-top:12px'><div class='px-wrap'><table class='px-tbl' data-source='turn' data-row-key='item'><thead><tr><th data-field='item'>Item Code</th><th data-field='desc'>Description</th><th data-field='cat'>Category</th><th data-field='stock' class='n'>Current Stock</th><th data-field='price' class='n'>Last Purchase Price</th><th data-field='value' class='n'>Stock Value</th><th data-field='out' class='n'>2026 Qty Out</th><th data-field='turn' class='n'>Turnover</th></tr></thead><tbody data-draw='t-turn' data-source='turn'></tbody></table></div></div></section>
+<section class='px-sec' id='types'><h2 class='px-h'><span class='px-badge'>6</span>Item Types</h2><p class='px-take'>Material Category (from the Item Data sheet) and type (Zero Out, Low Out or Normal) for each item code, with the first receipt date and latest issue date (day/month/year).</p><div class='px-card'><div class='px-wrap px-itw'><table class='px-tbl' data-source='items' data-row-key='item'><thead><tr><th data-field='item'>Item Code</th><th data-field='cat'>Material Category</th><th data-field='type'>Type</th><th data-field='first_in'>First Receipt Date</th><th data-field='last_out'>Latest Issue Date</th><th data-field='balance' class='n'>Balance</th><th data-field='unit_price' class='n'>Unit Price</th></tr></thead><tbody data-draw='t-types' data-source='items'></tbody></table></div></div></section>
+<section class='px-sec' id='items'><h2 class='px-h'><span class='px-badge'>7</span>Item Overview and Monthly Movement</h2><p class='px-take'>Three rows per item: monthly Stock In, Stock Out and running Balance (cumulative in minus cumulative out; this data has no opening stock, so the balance can be negative). Types: Zero Out = receipt value but no issues; Low Out = received quantity at least 3 times the issued quantity and receipt value above 1,000; everything else is Normal. Click a header to sort, use the filters at the top to narrow the items, and click a cell to see its SAP transactions on the right. Blue cells in the Stock In row mark months with orders (stock in above 0) that run for two or more consecutive months; a fully blue Stock In row means every month with data had orders.</p><div class='px-card'><div class='px-wrap px-itw'><table class='px-tbl' data-source='items' data-row-key='item' data-triple='1'><thead data-draw='t-items-hdr' data-source='items'></thead><tbody data-draw='t-items3' data-source='items'></tbody></table></div></div></section>
+<div class='px-foot'>Source: SAP B1 Inventory Movement Export · Amounts in Ledger Currency (Assumed SGD) · Purchases = GRPO + Direct A/P Invoice Receipts + Receipts Without PO</div>
+</div><aside class='px-side' id='px-side'><div class='px-label'>Source Data</div><p class='px-hint' data-hint>Click any number or table cell on the left to see the matching SAP transactions here.</p><div class='px-panel' data-draw='panel' data-source='transactions items dead stockall'></div></aside></div>
+<ul hidden id='px-names'><li data-id='kpi'>Key Metrics</li><li data-id='items'>Item Overview</li></ul></div>
+<script src='d3.min.js'></script>
+<script src='dash-shim.js'></script>
+<script src='app.js'></script>
+</body>
+</html>
