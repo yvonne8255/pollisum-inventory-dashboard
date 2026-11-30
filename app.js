@@ -67,10 +67,10 @@ const ms=[...months].sort();return [...m.values()].sort((a,b)=>a.item.localeComp
 const row={item:o.item,desc:o.desc,type:type,cat:o.cat,first_in:o.first_in,last_out:o.last_out,unit_price:o.up,every:ms.every(y=>(o.mon[y]||{i:0}).i>0),in_qty:rd(o.in_qty),out_qty:rd(o.out_qty),balance:rd(o.in_qty-o.out_qty),in_val:rd(o.rin_v)};
 let b=0;ms.forEach(y=>{const mm=o.mon[y]||{i:0,u:0};b+=mm.i-mm.u;row[y+'_in']=rd(mm.i);row[y+'_out']=rd(mm.u);row[y+'_bal']=rd(b)});return row})}});
 
-dash.draw('t-items-hdr',th=>{const d=dash.data('items');if(d.status!=='ok'){th.replaceChildren();return}const tr=document.createElement('tr');['','Item Code','Description'].concat(MS().map(mlab)).forEach((t,i)=>{const h=document.createElement('th');h.textContent=t;if(i>2)h.className='n';if(i===0)h.style.width='46px';if(i===1)h.style.width='84px';if(i===2)h.style.width='110px';tr.appendChild(h)});th.replaceChildren(tr)});
+dash.draw('t-items-hdr',th=>{const d=dash.data('items');if(d.status!=='ok'){th.replaceChildren();return}const tr=document.createElement('tr');['','Item Code','Description'].concat(MS().slice(-12).map(mlab)).forEach((t,i)=>{const h=document.createElement('th');h.textContent=t;if(i>2)h.className='n';if(i===0)h.style.width='46px';if(i===1)h.style.width='84px';if(i===2)h.style.width='110px';tr.appendChild(h)});th.replaceChildren(tr)});
 dash.draw('t-items3',tb=>{const d=dash.data('items');if(d.status!=='ok'||!d.data.length){tb.replaceChildren();return}const f=d3.format(',.2~f'),out=[];
 d.data.forEach(r=>{[['In','in'],['Out','out'],['Balance','bal']].forEach(m=>{const tr=document.createElement('tr');tr.dataset.item=r.item;tr.dataset.metric=m[0];if(r.every==='true'||r.every===true){if(m[0]==='In')tr.classList.add('px-ord')}
-const ms=MS(),q=j=>Number(r[ms[j]+'_in']);
+const ms=MS().slice(-12),q=j=>Number(r[ms[j]+'_in']);
 [MET[m[0]],m[0]==='In'?r.item:'',m[0]==='In'?r.desc:''].forEach((v,k)=>{const td=document.createElement('td');td.textContent=v;if(k===2)td.className='px-desc';tr.appendChild(td)});
 ms.forEach((mo,i)=>{const v=r[mo+'_'+m[1]],td=document.createElement('td');td.className='n';td.dataset.month=mo;td.textContent=v===undefined?'':cfmt(v);if(v===0)td.classList.add('px-zero');if(m[0]==='In'&&v>0&&((i>0&&q(i-1)>0)||(i<ms.length-1&&q(i+1)>0)))td.classList.add('px-run');tr.appendChild(td)});out.push(tr)})});tb.replaceChildren(...out);applyTables()});
 
