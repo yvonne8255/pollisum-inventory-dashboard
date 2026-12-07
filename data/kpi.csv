@@ -1,6 +1,6 @@
 key,label,value,fmt
-purchase,Total purchases,1914834.85,money
-consumption,Total consumption,1799680.3,money
-net_build,Net stock build,112587.22,money
-ratio,Purchases / consumption,1.063,x
-dead_risk,Suspected dead stock,43515.73,money
+purchase,Total purchases,1486348.73,money
+consumption,Total consumption,1410364.87,money
+net_build,Net stock build,67837.37,money
+ratio,Purchases / consumption,1.048,x
+dead_risk,Suspected dead stock,21667.39,money
